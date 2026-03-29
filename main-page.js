@@ -14,6 +14,7 @@ const courses = [
     category: 'bisnis',
     image:
       'https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&w=400',
+    avatar: 'public/avatar1.svg',
   },
   {
     id: 2,
@@ -30,6 +31,7 @@ const courses = [
     category: 'pemasaran',
     image:
       'https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=400',
+    avatar: 'public/avatar2.svg',
   },
   {
     id: 3,
@@ -46,6 +48,7 @@ const courses = [
     category: 'desain',
     image:
       'https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=400',
+    avatar: 'public/avatar3.svg',
   },
   {
     id: 4,
@@ -62,6 +65,7 @@ const courses = [
     category: 'pengembangan-diri',
     image:
       'https://images.pexels.com/photos/3771089/pexels-photo-3771089.jpeg?auto=compress&cs=tinysrgb&w=400',
+    avatar: 'public/avatar4.svg',
   },
   {
     id: 5,
@@ -78,6 +82,7 @@ const courses = [
     category: 'bisnis',
     image:
       'https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=400',
+    avatar: 'public/avatar5.svg',
   },
   {
     id: 6,
@@ -94,6 +99,7 @@ const courses = [
     category: 'pemasaran',
     image:
       'https://images.pexels.com/photos/270348/pexels-photo-270348.jpeg?auto=compress&cs=tinysrgb&w=400',
+    avatar: 'public/avatar6.svg',
   },
   {
     id: 7,
@@ -109,6 +115,7 @@ const courses = [
     category: 'desain',
     image:
       'https://images.pexels.com/photos/3184644/pexels-photo-3184644.jpeg?auto=compress&cs=tinysrgb&w=400',
+    avatar: 'public/avatar7.svg',
   },
   {
     id: 8,
@@ -125,6 +132,7 @@ const courses = [
     category: 'pengembangan-diri',
     image:
       'https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg?auto=compress&cs=tinysrgb&w=400',
+    avatar: 'public/avatar8.svg',
   },
 ];
 
@@ -286,8 +294,11 @@ function createCourseCard(course) {
           </p>
 
           <div class="flex items-center gap-2 mb-3">
-            <div class="w-6 h-6 md:w-8 md:h-8 rounded-full bg-orange-400 flex items-center justify-center text-[10px] md:text-xs text-white font-bold">
-              ${escapeHtml(course.instructor.charAt(0))}
+            <div class="w-6 h-6 md:w-8 md:h-8 rounded-full overflow-hidden flex-shrink-0">
+              <img 
+                src="${course.avatar}" 
+                class="w-full h-full object-cover"
+              />
             </div>
             <div class="flex flex-col min-w-0">
               <span class="text-[10px] md:text-sm font-semibold text-gray-800">
