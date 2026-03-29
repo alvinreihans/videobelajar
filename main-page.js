@@ -130,7 +130,7 @@ const courses = [
 
 const state = {
   currentCategory: 'all',
-  isLoggedIn: true,
+  isLoggedIn: sessionStorage.getItem('isLoggedIn') === 'true',
 };
 
 document.addEventListener('DOMContentLoaded', () => {
