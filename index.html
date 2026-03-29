@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>videobelajar - Platform Video Pembelajaran Interaktif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-white text-gray-900">
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+      <div class="container mx-auto px-4 md:px-10 py-3 md:py-4 flex items-center justify-between">
+        <a href="index.html" class="flex-shrink-0" aria-label="videobelajar beranda">
+          <img src="public/logo.svg" alt="videobelajar" class="h-6 md:h-8 w-auto" />
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#courses" class="text-gray-700 font-semibold hover:text-orange-500 transition">
+            Kategori
+          </a>
+
+          <div id="loggedOutMenu" class="flex items-center gap-4">
+            <button type="button" class="bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-2 rounded-lg text-sm transition">
+              Login
+            </button>
+            <button type="button" class="border-2 border-green-500 text-green-500 hover:bg-green-50 font-bold px-6 py-2 rounded-lg text-sm transition">
+              Register
+            </button>
+          </div>
+
+          <div id="loggedInMenu" class="hidden flex items-center gap-3">
+            <div class="w-9 h-9 rounded-md overflow-hidden shadow-sm border border-gray-100">
+              <img
+                src="https://ui-avatars.com/api/?name=Alvin+Makarim&background=f59e0b&color=fff"
+                alt="Profil" />
+            </div>
+          </div>
+        </div>
+
+        <button id="mobileMenuToggle" class="md:hidden text-gray-700 p-2 focus:outline-none" aria-controls="mobileMenu" aria-expanded="false" aria-label="Buka menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-xl">
+        <nav class="flex flex-col p-4 space-y-4">
+          <a href="#courses" class="text-gray-700 font-medium hover:text-orange-500">
+            Kategori
+          </a>
+          <hr class="border-gray-100" />
+
+          <div id="mobileLoggedOut" class="flex flex-col gap-2">
+            <button type="button" class="w-full bg-green-500 text-white py-2 rounded-lg font-bold">
+              Login
+            </button>
+            <button type="button" class="w-full border border-green-500 text-green-500 py-2 rounded-lg font-bold">
+              Register
+            </button>
+          </div>
+
+          <div id="mobileLoggedIn" class="hidden flex flex-col">
+            <a href="#" class="text-gray-700 font-medium hover:text-orange-500 transition">
+              Profil Saya
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="py-6 md:py-10 px-4 md:px-8">
+        <div class="container mx-auto max-w-7xl">
+          <div class="relative overflow-hidden rounded-2xl shadow-2xl min-h-[400px] flex items-center bg-cover bg-center hero-banner" style="background-image: url('https://images.pexels.com/photos/3184328/pexels-photo-3184328.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');">
+            <div class="absolute inset-0 bg-black/80 backdrop-blur-[2px]"></div>
+
+            <div class="relative z-10 px-6 py-16 text-center md:py-24 w-full">
+              <div class="mx-auto max-w-4xl">
+                <h1 class="mb-6 text-3xl font-bold leading-tight md:text-5xl text-white">
+                  Revolusi Pembelajaran: Temukan Ilmu Baru melalui Platform Video Interaktif!
+                </h1>
+                <p class="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-gray-200 md:text-lg">
+                  Temukan ilmu baru yang menarik dan mendalam melalui koleksi video pembelajaran berkualitas tinggi.
+                </p>
+                <button type="button" class="rounded-lg bg-green-500 px-8 py-3 text-sm font-semibold text-white transition duration-200 hover:bg-green-600 md:py-4 md:text-base shadow-lg">
+                  Temukan Video Course untuk Dipelajari!
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="courses" class="courses-section py-12 md:py-16 px-4">
+        <div class="container mx-auto max-w-7xl">
+          <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-3">
+            Koleksi Video Pembelajaran Unggulan
+          </h2>
+          <p class="text-gray-600 mb-8">
+            Jelajahi Dunia Pengetahuan Melalui Pilihan Kami!
+          </p>
+
+          <div class="category-tabs mb-8 overflow-x-auto">
+            <div class="flex gap-2 md:gap-4 min-w-max md:min-w-0">
+              <button class="category-tab active px-4 md:px-6 py-2 rounded-full text-sm md:text-base font-medium whitespace-nowrap" data-category="all" type="button">
+                Semua Kelas
+              </button>
+              <button class="category-tab px-4 md:px-6 py-2 rounded-full text-sm md:text-base font-medium whitespace-nowrap" data-category="pemasaran" type="button">
+                Pemasaran
+              </button>
+              <button class="category-tab px-4 md:px-6 py-2 rounded-full text-sm md:text-base font-medium whitespace-nowrap" data-category="desain" type="button">
+                Desain
+              </button>
+              <button class="category-tab px-4 md:px-6 py-2 rounded-full text-sm md:text-base font-medium whitespace-nowrap" data-category="pengembangan-diri" type="button">
+                Pengembangan Diri
+              </button>
+              <button class="category-tab px-4 md:px-6 py-2 rounded-full text-sm md:text-base font-medium whitespace-nowrap" data-category="bisnis" type="button">
+                Bisnis
+              </button>
+            </div>
+          </div>
+
+          <div id="coursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"></div>
+        </div>
+      </section>
+
+      <section class="py-10 md:py-16 px-4 md:px-8">
+        <div class="container mx-auto max-w-7xl">
+          <div class="relative overflow-hidden rounded-2xl shadow-2xl bg-cover bg-center newsletter-banner" style="background-image: url('https://images.pexels.com/photos/7092344/pexels-photo-7092344.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');">
+            <div class="absolute inset-0 bg-black/80"></div>
+
+            <div class="relative z-10 px-6 py-12 md:py-20 text-center">
+              <div class="container mx-auto max-w-2xl">
+                <h2 class="text-2xl md:text-4xl font-bold mb-4 text-white">
+                  Mau Belajar Lebih Banyak?
+                </h2>
+                <p class="text-gray-200 mb-8 text-sm md:text-lg leading-relaxed">
+                  Daftarkan dirimu untuk mendapatkan informasi terbaru dan penawaran spesial!
+                </p>
+
+                <form id="newsletterForm" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+                  <input
+                    id="newsletterEmail"
+                    type="email"
+                    placeholder="Masukkan Emailmu"
+                    class="flex-1 px-5 py-3 rounded-lg text-gray-800 outline-none focus:ring-2 focus:ring-orange-500 transition-all"
+                    required />
+                  <button
+                    type="submit"
+                    class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-3 rounded-lg transition duration-200 whitespace-nowrap shadow-lg">
+                    Subscribe
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 py-12 px-4">
+      <div class="container mx-auto max-w-7xl">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+          <div class="space-y-4">
+            <a href="index.html" class="inline-block" aria-label="videobelajar beranda">
+              <img src="public/logo.svg" alt="videobelajar" class="h-8 w-auto" />
+            </a>
+            <p class="text-gray-800 text-sm font-semibold leading-relaxed">
+              Gali Potensi Anda Melalui Pembelajaran Video di videobelajar!
+            </p>
+            <div class="text-gray-600 text-sm space-y-1">
+              <p>Jl. Usman Effendi No. 50 Lowokwaru, Malang</p>
+              <p>+62-877-7123-1234</p>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-gray-800 mb-5">Kategori</h3>
+            <ul class="space-y-3 text-sm">
+              <li><a href="#" class="text-gray-600 hover:text-orange-500 transition">Pemasaran</a></li>
+              <li><a href="#" class="text-gray-600 hover:text-orange-500 transition">Desain</a></li>
+              <li><a href="#" class="text-gray-600 hover:text-orange-500 transition">Pengembangan Diri</a></li>
+              <li><a href="#" class="text-gray-600 hover:text-orange-500 transition">Bisnis</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-gray-800 mb-5">Perusahaan</h3>
+            <ul class="space-y-3 text-sm">
+              <li><a href="#" class="text-gray-600 hover:text-orange-500 transition">Tentang Kami</a></li>
+              <li><a href="#" class="text-gray-600 hover:text-orange-500 transition">FAQ</a></li>
+              <li><a href="#" class="text-gray-600 hover:text-orange-500 transition">Kebijakan Privasi</a></li>
+              <li><a href="#" class="text-gray-600 hover:text-orange-500 transition">Ketentuan Layanan</a></li>
+              <li><a href="#" class="text-gray-600 hover:text-orange-500 transition">Bantuan</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-gray-800 mb-5">Komunitas</h3>
+            <ul class="space-y-3 text-sm">
+              <li><a href="#" class="text-gray-600 hover:text-orange-500 transition">Tips Sukses</a></li>
+              <li><a href="#" class="text-gray-600 hover:text-orange-500 transition">Blog</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p class="text-gray-500 text-sm font-medium">©2023 Videobelajar. All Rights Reserved.</p>
+
+          <div class="flex gap-5" aria-label="Sosial media">
+            <a href="#" class="text-gray-400 hover:text-orange-500 transition" aria-label="LinkedIn">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+            </a>
+
+            <a href="#" class="text-gray-400 hover:text-orange-500 transition" aria-label="Facebook">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+              </svg>
+            </a>
+
+            <a href="#" class="text-gray-400 hover:text-orange-500 transition" aria-label="Instagram">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+              </svg>
+            </a>
+
+            <a href="#" class="text-gray-400 hover:text-orange-500 transition" aria-label="Twitter">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="main-page.js"></script>
+  </body>
+</html>
